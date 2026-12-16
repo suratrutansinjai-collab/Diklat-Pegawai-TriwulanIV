@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rekapitulasi Data Pegawai &amp; Sertifikat - Triwulan IV Tahun 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@500;600;700&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <span class="brand">Portal Rekapitulasi Diklat ASN</span>
+      <span class="period-text">Periode Triwulan IV · Tahun 2026</span>
+    </div>
+  </header>
+
+  <main class="container main-layout">
+    <section class="hero-card">
+      <p class="eyebrow">Formulir Pelaporan Pengembangan Kompetensi Pegawai</p>
+      <h1 class="main-title">
+        Rekapitulasi data seluruh pegawai yang telah mengikuti pendidikan dan pelatihan, coaching, mentoring, bimbingan teknis, sosialisasi, training atau pengembangan kompetensi dan Sertifikat Periode Triwulan IV Tahun 2026
+      </h1>
+    </section>
+
+    <section class="panel">
+      <div class="panel-header">
+        <h2>Formulir Input Data &amp; Unggah Sertifikat</h2>
+        <p>Isi seluruh data di bawah ini dan unggah file sertifikat Anda. Data akan tersimpan otomatis ke Google Spreadsheet.</p>
+      </div>
+
+      <form id="diklatForm" class="form-body" novalidate>
+        <div class="field-group">
+          <label for="nama">1. NAMA <span class="req">*</span></label>
+          <input
+            type="text"
+            id="nama"
+            name="nama"
+            placeholder="Contoh: Ikhsan Darsal"
+            required
+          />
+        </div>
+
+        <div class="field-row">
+          <div class="field-group">
+            <label for="nip">2. NIP <span class="req">*</span></label>
+            <input
+              type="text"
+              id="nip"
+              name="nip"
+              inputmode="numeric"
+              maxlength="18"
+              placeholder="200308022025061006"
+              class="mono"
+              required
+            />
+            <small class="hint">Masukkan 18 digit NIP (tanpa spasi) atau nomor identitas pegawai.</small>
+          </div>
+
+          <div class="field-group">
+            <label for="golongan">3. Golongan <span class="req">*</span></label>
+            <select id="golongan" name="golongan" required>
+              <option value="">-- Pilih Golongan --</option>
+              <option value="II/a - Pengatur Muda">II/a - Pengatur Muda</option>
+              <option value="II/b - Pengatur Muda Tingkat I">II/b - Pengatur Muda Tingkat I</option>
+              <option value="II/c - Pengatur">II/c - Pengatur</option>
+              <option value="II/d - Pengatur Tingkat I">II/d - Pengatur Tingkat I</option>
+              <option value="III/a - Penata Muda">III/a - Penata Muda</option>
+              <option value="III/b - Penata Muda Tingkat I">III/b - Penata Muda Tingkat I</option>
+              <option value="III/c - Penata">III/c - Penata</option>
+              <option value="III/d - Penata Tingkat I">III/d - Penata Tingkat I</option>
+              <option value="IV/a - Pembina">IV/a - Pembina</option>
+              <option value="IV/b - Pembina Tingkat I">IV/b - Pembina Tingkat I</option>
+              <option value="IV/c - Pembina Utama Muda">IV/c - Pembina Utama Muda</option>
+              <option value="IV/d - Pembina Utama Madya">IV/d - Pembina Utama Madya</option>
+              <option value="IV/e - Pembina Utama">IV/e - Pembina Utama</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="jabatan">4. Jabatan <span class="req">*</span></label>
+          <input
+            type="text"
+            id="jabatan"
+            name="jabatan"
+            placeholder="Contoh: Penjaga Tahanan"
+            required
+          />
+        </div>
+
+        <div class="field-group">
+          <label for="diklat">5. Diklat yang pernah diikuti <span class="req">*</span></label>
+          <textarea
+            id="diklat"
+            name="diklat"
+            rows="3"
+            placeholder="Contoh: Kesemaptaan"
+            required
+          ></textarea>
+          <small class="hint">Tuliskan jenis kegiatan (Diklat, Coaching, Mentoring, Bimtek, Sosialisasi, Training), nama kegiatan, penyelenggara, dan tahun/JP.</small>
+        </div>
+
+        <div class="field-group">
+          <label for="sertifikat">6. File Sertifikat <span class="req">*</span></label>
+          <div class="file-dropzone" id="dropzone">
+            <input
+              type="file"
+              id="sertifikat"
+              name="sertifikat"
+              accept=".pdf,.jpg,.jpeg,.png"
+              required
+            />
+            <div class="file-label" id="fileLabel">
+              <strong>Pilih file sertifikat</strong> atau seret ke sini
+              <span>Format: PDF, JPG, atau PNG (maks. 5 MB · gambar otomatis dikompres agar cepat)</span>
+            </div>
+          </div>
+        </div>
+
+        <div id="uploadProgress" class="upload-progress hidden" role="status" aria-live="polite">
+          <div class="progress-text" id="progressText">Menyiapkan file sertifikat...</div>
+          <div class="progress-track">
+            <div class="progress-bar" id="progressBar"></div>
+          </div>
+        </div>
+
+        <div id="statusBox" class="status-box hidden" role="status" aria-live="polite"></div>
+
+        <div class="form-actions">
+          <button type="reset" class="btn btn-secondary" id="resetBtn">Reset Formulir</button>
+          <button type="submit" class="btn btn-primary" id="submitBtn">
+            Kirim &amp; Simpan Data
+          </button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <!-- Modal Alert Sukses agar pengguna sadar data sudah tersimpan dan tidak input 2 kali -->
+  <div id="successModal" class="modal-backdrop hidden" role="alertdialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="modal-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
+      </div>
+      <h2 id="modalTitle" class="modal-title">Data Berhasil Disimpan!</h2>
+      <p class="modal-desc">
+        Data Anda dan File Sertifikat telah berhasil dikirim ke Google Spreadsheet dan Google Drive. <strong>Tidak perlu mengirim ulang data yang sama.</strong>
+      </p>
+      <div class="modal-summary" id="modalSummary"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-primary modal-ok-btn" id="closeModalBtn">
+          OK, Mengerti
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
